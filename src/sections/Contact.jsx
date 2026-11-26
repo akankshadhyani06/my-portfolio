@@ -56,6 +56,10 @@ export default function Contact() {
 
       {/* Bottom subtle separator bar */}
       <div className="contact-bottom-bar" />
+
+      <footer className="contact-copyright">
+        © 2026 Akanksha Dhyani. All Rights Reserved.
+      </footer>
     </section>
   );
 }
