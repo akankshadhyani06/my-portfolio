@@ -1,0 +1,243 @@
+/* Item 7: Contact section shifted slightly towards the right with balanced spacing */
+.contact-section {
+  width: 100%;
+  padding: 60px 60px 40px 80px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Large Left-Aligned Heading */
+.contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 36px;
+}
+
+/* Item 9: Three-line heading */
+.contact-title-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 24px 0;
+}
+
+.contact-line-1 {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  color: var(--color-text-purple);
+  letter-spacing: 1px;
+  line-height: 1.15;
+}
+
+.contact-line-2 {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 600;
+  color: var(--color-text-purple);
+  letter-spacing: 2px;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.contact-line-3 {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+  /* Bold burgundy prominent accent */
+  letter-spacing: 1.3px;
+  line-height: 1.05;
+  margin-top: 6px;
+}
+
+/* Let's Connect Button */
+.contact-cta-wrapper {
+  margin-bottom: 20px;
+}
+
+.btn-connect {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 24px;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-interaction), box-shadow var(--transition-interaction), background-color var(--transition-interaction);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.btn-connect:hover {
+  background-color: #f7f7f7;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.arrow-icon {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.btn-connect:hover .arrow-icon {
+  transform: translateX(3px);
+}
+
+.btn-connect:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-connect:focus-visible,
+.contact-entry:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.contact-social-row {
+  margin-bottom: 30px;
+}
+
+/* Bottom Cards Container */
+.contact-cards-container {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left: White Rounded Contact Info Card */
+.contact-details-card {
+  background-color: rgba(255, 255, 255, 0.77);
+  border-radius: 13px;
+  padding: 24px 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-details-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.contact-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(0, 0, 0, 0.67);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.56px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-entry.email-entry:hover {
+  color: var(--color-primary);
+}
+
+.entry-icon {
+  width: 36px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Right: QR Code Area */
+.contact-qr-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  position: relative;
+  margin-right: clamp(24px, 5vw, 80px);
+}
+
+.qr-image-frame {
+  width: 100px;
+  height: 101px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-img {
+  width: 100px;
+  height: 101px;
+  object-fit: contain;
+}
+
+.contact-bottom-bar {
+  width: 100%;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.77);
+  border-radius: 13px;
+  margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+
+  .contact-line-1,
+  .contact-line-2 {
+    font-size: 38px;
+  }
+
+  .contact-line-3 {
+    font-size: 48px;
+  }
+
+  .contact-cards-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-qr-wrapper {
+    justify-self: center;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 40px 20px 30px;
+  }
+
+  .contact-line-1,
+  .contact-line-2 {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .contact-line-3 {
+    font-size: 36px;
+  }
+
+  .contact-details-card {
+    padding: 18px 20px;
+  }
+
+  .entry-text {
+    font-size: 13px;
+    word-break: break-all;
+  }
+}

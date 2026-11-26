@@ -1,0 +1,229 @@
+:root {
+  /* Color Palette matching Figma */
+  --bg-page: #edebde;
+  --bg-canvas: #fffdef;
+  --bg-card: #ffffff;
+  --bg-card-glass: rgba(255, 255, 255, 0.88);
+  --bg-overlay-soft: rgba(0, 0, 0, 0.1);
+  --bg-accent-banner: rgba(223, 119, 138, 0.91);
+  --bg-accent-light: rgba(183, 60, 82, 0.12);
+
+  --color-primary: #b73c52;
+  --color-primary-dark: #7e1e31;
+  --color-terracotta: #c0826f;
+  --color-dark: #1e1e1e;
+  --color-text-charcoal: #3f3b4c;
+  --color-text-purple: #514c62;
+  --color-text-muted: #797979;
+  --color-border-card: rgba(0, 0, 0, 0.48);
+  --color-border-pill: rgba(0, 0, 0, 0.3);
+
+  /* Typography */
+  --font-display: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Moon Dance', cursive;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Intel One Mono', monospace;
+  --font-serif: 'IM Fell Double Pica', serif;
+
+  /* Shadows */
+  --shadow-card: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-subtle: 0px 2px 8px rgba(0, 0, 0, 0.08);
+  --transition-interaction: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout dimensions */
+  --canvas-max-width: 1204px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Page Frame Wrapping */
+.portfolio-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 16px 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg-page);
+}
+
+.portfolio-canvas {
+  width: 94%;
+  max-width: 1800px;
+  background-color: var(--bg-canvas);
+  border-radius: 29px;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+/* Reusable Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-interaction), box-shadow var(--transition-interaction), background-color var(--transition-interaction), border-color var(--transition-interaction);
+  border: none;
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #2b2b2b;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-subtle);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary:hover {
+  background-color: #f7f7f7;
+  border-color: rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-subtle);
+}
+
+.btn-pill-small {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-interaction), box-shadow var(--transition-interaction), background-color var(--transition-interaction);
+}
+
+.btn-pill-small:hover {
+  background-color: #fcfcfc;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.14);
+}
+
+/* Social Icon Button */
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-interaction), box-shadow var(--transition-interaction);
+  text-decoration: none;
+}
+
+.social-icon-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active,
+.btn-pill-small:active,
+.social-icon-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:focus-visible,
+.btn-pill-small:focus-visible,
+.social-icon-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.social-icon-btn img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* Common Section Dividers */
+.section-divider-line {
+  width: 100%;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.77);
+  border-radius: 13px;
+  margin: 40px 0;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 1024px) {
+  .portfolio-wrapper {
+    padding: 12px 16px 40px;
+  }
+
+  .portfolio-canvas {
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-wrapper {
+    padding: 8px 10px 30px;
+  }
+
+  .portfolio-canvas {
+    border-radius: 16px;
+  }
+}

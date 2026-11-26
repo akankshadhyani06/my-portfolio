@@ -1,0 +1,508 @@
+/* Tagline */
+.hero-section {
+  width: 100%;
+  position: relative;
+  padding: 17px 0 30px;
+  display: flex;
+  flex-direction: column;
+  animation: heroFadeIn 0.8s ease-out forwards;
+}
+
+
+.hero-tagline {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1px;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+/* Hero Desktop Stage */
+.hero-stage {
+  position: relative;
+  width: 200%;
+  max-width: 1204px;
+  margin: 0 auto;
+  height: 495px;
+}
+
+/* 4 Floating Badges -*/
+.hero-badge {
+  position: absolute;
+  height: 50px;
+  background-color: #ffffffd3;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+  letter-spacing: 0.78px;
+  white-space: nowrap;
+  z-index: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: badgeEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.hero-badge:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.badge-1 {
+  left: 120px;
+  top: 47px;
+  width: 255px;
+  border-radius: 16px;
+  animation-delay: 0.15s;
+}
+
+.badge-2 {
+  left: 40px;
+  top: 111px;
+  width: 255px;
+  border-radius: 14px;
+  animation-delay: 0.25s;
+}
+
+.badge-3 {
+  left: 60px;
+  top: 190px;
+  width: 244px;
+  border-radius: 15px;
+  animation-delay: 0.35s;
+}
+
+.badge-4 {
+  left: 100px;
+  top: 260px;
+  width: 244px;
+  border-radius: 15px;
+  animation-delay: 0.45s;
+}
+
+/* Social links*/
+.hero-social-block {
+  position: absolute;
+  left: -70px;
+  top: 350px;
+  z-index: 12;
+}
+
+/* Item 2: Grey curved shape behind portrait with lower portion extending behind marquee */
+.hero-spiral-backdrop {
+  position: absolute;
+  top: 355px;
+  left: 578px;
+  transform: translate(-50%, -50%) rotate(112.6deg);
+  width: 380px;
+  height: 350px;
+  pointer-events: none;
+  opacity: 0.95;
+  z-index: 1;
+  /* Sits behind portrait (z-index: 3) and behind marquee (z-index: 10) */
+}
+
+.hero-spiral-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Photograph  */
+.hero-portrait-card {
+  position: absolute;
+  left: 463px;
+  top: 156px;
+  width: 230px;
+  height: 291px;
+  overflow: hidden;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: portraitEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.15s;
+  opacity: 0;
+}
+
+.hero-portrait-img {
+  width: 230px;
+  height: 298px;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+}
+
+/* Action Buttons Pill positioned over lower chest area of portrait */
+.hero-buttons-pill {
+  position: absolute;
+  left: 583px;
+  top: 366px;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: 223px;
+  height: 39px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.hero-buttons-pill:hover {
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.pill-btn {
+  height: 27px;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-interaction), color var(--transition-interaction), transform var(--transition-interaction), box-shadow var(--transition-interaction);
+  white-space: nowrap;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.pill-btn.work-pill {
+  width: 108px;
+}
+
+.pill-btn.about-pill {
+  width: 96px;
+}
+
+/* Item 8: Both VIEW MY WORK and ABOUT ME buttons turn black on hover with white text */
+.pill-btn.work-pill:hover,
+.pill-btn.about-pill:hover {
+  background-color: #000000;
+  color: #ffffff;
+  transform: translateY(-1px) scale(1.02);
+}
+
+.pill-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.pill-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Item 9: Slightly decreased card width (from 531px to 485px) */
+
+.hero-name-card {
+  position: absolute;
+  left: 598px;
+  top: 83px;
+  width: 530px;
+  height: 131px;
+  background-color: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25), 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 28px;
+  animation: heroCardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.25s;
+  opacity: 0;
+}
+
+/* Item 5: "Hi ! I am" aligned to left side of card with original font and italic style */
+.hero-greeting {
+  font-family: var(--font-script);
+  font-size: 26px;
+  color: #000000;
+  margin: 0 0 2px 0;
+  line-height: 1.1;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: 59px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1;
+  letter-spacing: -2px;
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  margin: 0;
+  align-self: center;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateY(-5px);
+}
+
+.highlight-maroon {
+  color: #b73c52;
+}
+
+/* Right: Introduction matching Figma node 4080:50 */
+.hero-bio {
+  position: absolute;
+  left: 693px;
+  top: 250px;
+  width: 459px;
+  z-index: 2;
+}
+
+.hero-bio p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #7e1e31;
+  line-height: 25px;
+  letter-spacing: 0.84px;
+}
+
+/* Item 3: Marquee speed slowed down to 55s for a smooth, relaxed continuous glide */
+.hero-ticker-ribbon {
+  position: absolute;
+  top: 413px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 31px;
+  background-color: rgba(30, 30, 30, 0.60);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+  z-index: 10;
+  /* Overlays the bottom of photograph and grey shape */
+  backdrop-filter: blur(2px);
+}
+
+.hero-ticker-ribbon:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 1.2px;
+  padding: 0 16px;
+}
+
+.ticker-bullet {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  margin: 0 8px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* AIM/ML Enthusiast Tag */
+.hero-bottom-tag {
+  position: absolute;
+  top: 460px;
+  left: 48%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 33px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: #797979;
+  letter-spacing: 0.9px;
+  z-index: 2;
+}
+
+/* Keyframes for Hero Entrances */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes portraitEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgeEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Adaptations for Screen Widths < 1180px */
+@media (max-width: 1180px) {
+  .hero-stage {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .badge-1,
+  .badge-2,
+  .badge-3,
+  .badge-4,
+  .hero-social-block,
+  .hero-spiral-backdrop,
+  .hero-portrait-card,
+  .hero-buttons-pill,
+  .hero-name-card,
+  .hero-bio,
+  .hero-ticker-ribbon,
+  .hero-bottom-tag {
+    position: static !important;
+    transform: none !important;
+  }
+
+  .badge-1,
+  .badge-2,
+  .badge-3,
+  .badge-4 {
+    margin-left: 0;
+    width: auto;
+    padding: 10px 20px;
+    display: inline-flex;
+    margin: 4px;
+  }
+
+  .hero-floating-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .hero-portrait-card {
+    margin: 20px 0 10px;
+    opacity: 1;
+  }
+
+  .hero-buttons-pill {
+    margin: 10px auto;
+  }
+
+  .hero-name-card {
+    width: 90%;
+    max-width: 485px;
+    margin: 20px auto 10px;
+    text-align: center;
+    opacity: 1;
+  }
+
+  .hero-bio {
+    width: 90%;
+    max-width: 459px;
+    margin: 10px auto;
+    text-align: center;
+  }
+
+  .hero-social-block {
+    margin: 16px auto;
+  }
+
+  .hero-ticker-ribbon {
+    position: relative !important;
+    width: 100vw !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 24px 0 12px;
+  }
+
+  .hero-bottom-tag {
+    position: relative !important;
+    margin: 8px auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-name-card {
+    width: 94%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(27px, 8vw, 34px);
+    letter-spacing: -1px;
+  }
+
+  .ticker-item {
+    padding: 0 10px;
+  }
+}

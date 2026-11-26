@@ -1,0 +1,218 @@
+.about-section {
+  width: 100%;
+  padding: 70px 48px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+}
+
+.about-grid {
+  width: 100%;
+  max-width: 1204px;
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: 60px;
+  /* Item 4: Vertically centre the About Me content within available area */
+  align-items: center;
+}
+
+/* Left Column */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 15px;
+}
+
+.about-header {
+  margin-bottom: 24px;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.8px;
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  line-height: 1.1;
+}
+
+.about-subtitle {
+  font-family: var(--font-script);
+  font-size: 24px;
+  color: var(--color-text-purple);
+  margin-top: 4px;
+}
+
+.about-bio-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-charcoal);
+  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+
+/* Item 6: Enhanced and more prominent "I Love — [animated word]" line */
+.about-passion-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: nowrap;
+}
+
+.passion-lead {
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  user-select: none;
+  letter-spacing: 0.5px;
+}
+
+/* Container to prevent layout shift as words change */
+.rotating-words-box {
+  display: inline-flex;
+  align-items: center;
+  min-width: 190px;
+  height: 48px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Rotating words made bold with increased font size */
+.rotating-word {
+  font-family: var(--font-script);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-text-purple);
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: wordSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wordSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-word {
+    animation: none;
+  }
+}
+
+/* Right Column: Cards */
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-info-card {
+  background-color: var(--bg-card-glass);
+  border-radius: 27px;
+  padding: 20px 28px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-badge-title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.56px;
+  margin-bottom: 10px;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.primary-line {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-purple);
+  letter-spacing: 0.3px;
+}
+
+.secondary-line {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-purple);
+}
+
+.tertiary-line {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-purple);
+}
+
+.score-highlight {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.interests-line {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-purple);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-bio-text {
+    max-width: 100%;
+  }
+
+  .about-right {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 30px 20px;
+  }
+
+  .about-title {
+    font-size: 32px;
+  }
+
+  .about-passion-bar {
+    margin-top: 24px;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
